@@ -1,0 +1,16 @@
+@SmartHostel_Api_Base = http://localhost:5092
+
+### Health
+GET {{SmartHostel_Api_Base}}/
+
+### Admin Login
+POST {{SmartHostel_Api_Base}}/api/auth/admin/login
+Content-Type: application/json
+
+{
+  "email": "admin@smarthostel.com",
+  "password": "Admin@123"
+}
+
+### Dashboard Overview
+GET {{SmartHostel_Api_Base}}/api/dashboard/overview

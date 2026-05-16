@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hostel Student Portal</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="page page-student" data-page="student">
+    <div class="loader-screen" id="loaderScreen" aria-hidden="true">
+        <div class="loader-orb"></div>
+        <p>Preparing your student portal</p>
+    </div>
+
+    <div class="student-shell">
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-brand">
+                <img src="../assets/logo-mark.svg" alt="Smart Hostel logo">
+                <div>
+                    <strong>Smart Hostel</strong>
+                    <small>Student Portal</small>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-link is-active" data-view-target="studentOverview">Overview</button>
+                <button class="nav-link" data-view-target="studentFees">Fees</button>
+                <button class="nav-link" data-view-target="studentComplaints">Complaints</button>
+                <button class="nav-link" data-view-target="studentMeals">Mess Attendance</button>
+            </nav>
+
+            <div class="sidebar-card glass-panel">
+                <span>Current Room</span>
+                <strong>A-204</strong>
+                <small>North Block | Warden: Anita Sharma</small>
+            </div>
+        </aside>
+
+        <main class="main-panel">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div>
+                        <span class="eyebrow">Resident Dashboard</span>
+                        <h1>Welcome back, Aarav</h1>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="icon-button" data-theme-toggle aria-label="Toggle theme">☼</button>
+                    <a class="button button-ghost" href="./index.html">Sign Out</a>
+                </div>
+            </header>
+
+            <section class="view is-visible" id="studentOverview">
+                <div class="stats-grid student-stats">
+                    <article class="stats-card glass-panel elevate">
+                        <span>Fee Balance</span>
+                        <strong>Rs. 5,000</strong>
+                        <small>Due on 20 May 2026</small>
+                    </article>
+                    <article class="stats-card glass-panel elevate">
+                        <span>Mess Attendance</span>
+                        <strong>89%</strong>
+                        <small>Weekly average</small>
+                    </article>
+                    <article class="stats-card glass-panel elevate">
+                        <span>Open Complaints</span>
+                        <strong>1</strong>
+                        <small>Water purifier request</small>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="glass-panel panel-lg">
+                        <div class="panel-head">
+                            <div>
+                                <span class="eyebrow">Profile</span>
+                                <h2>Student Summary</h2>
+                            </div>
+                        </div>
+                        <div class="profile-grid">
+                            <div>
+                                <span>Enrollment</span>
+                                <strong>SHM-2026-041</strong>
+                            </div>
+                            <div>
+                                <span>Course</span>
+                                <strong>B.Tech Computer Science</strong>
+                            </div>
+                            <div>
+                                <span>Guardian Contact</span>
+                                <strong>+91 99110 11011</strong>
+                            </div>
+                            <div>
+                                <span>Check-in Date</span>
+                                <strong>10 July 2025</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-panel panel-md">
+                        <div class="panel-head">
+                            <div>
+                                <span class="eyebrow">Wellness</span>
+                                <h2>Resident Signals</h2>
+                            </div>
+                        </div>
+                        <ul class="summary-list">
+                            <li>Mess attendance is consistent and above hostel average.</li>
+                            <li>One open complaint is currently marked in progress.</li>
+                            <li>Fee reminder active for the current month.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" id="studentFees">
+                <div class="section-toolbar">
+                    <div>
+                        <span class="eyebrow">Payments</span>
+                        <h2>Fee Timeline</h2>
+                    </div>
+                </div>
+                <div class="table-shell glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Receipt</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentFeeTimeline"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="view" id="studentComplaints">
+                <div class="dashboard-grid">
+                    <article class="glass-panel panel-md">
+                        <div class="panel-head">
+                            <div>
+                                <span class="eyebrow">Raise Issue</span>
+                                <h2>Submit Complaint</h2>
+                            </div>
+                        </div>
+                        <form id="studentComplaintForm" class="form-grid">
+                            <label>
+                                <span>Category</span>
+                                <select name="category" required>
+                                    <option>Electrical</option>
+                                    <option>Plumbing</option>
+                                    <option>Mess</option>
+                                    <option>Cleanliness</option>
+                                    <option>Internet</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>Priority</span>
+                                <select name="priority" required>
+                                    <option>Medium</option>
+                                    <option>High</option>
+                                    <option>Low</option>
+                                </select>
+                            </label>
+                            <label class="full-span">
+                                <span>Description</span>
+                                <textarea name="description" rows="4" placeholder="Describe the issue clearly" required></textarea>
+                            </label>
+                            <button type="submit" class="button button-primary button-block">Submit Complaint</button>
+                        </form>
+                    </article>
+
+                    <article class="glass-panel panel-lg">
+                        <div class="panel-head">
+                            <div>
+                                <span class="eyebrow">History</span>
+                                <h2>Complaint Status Tracking</h2>
+                            </div>
+                        </div>
+                        <div class="table-shell embedded-table">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Category</th>
+                                        <th>Status</th>
+                                        <th>Priority</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentComplaintHistory"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" id="studentMeals">
+                <div class="dashboard-grid">
+                    <article class="glass-panel panel-md">
+                        <div class="panel-head">
+                            <div>
+                                <span class="eyebrow">Today</span>
+                                <h2>Mark Meal Attendance</h2>
+                            </div>
+                        </div>
+                        <form id="mealAttendanceForm" class="form-grid">
+                            <label>
+                                <span>Meal Type</span>
+                                <select name="mealType" required>
+                                    <option>Breakfast</option>
+                                    <option>Lunch</option>
+                                    <option>Dinner</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>Status</span>
+                                <select name="attendanceStatus" required>
+                                    <option>Present</option>
+                                    <option>Absent</option>
+                                </select>
+                            </label>
+                            <button type="submit" class="button button-primary button-block">Save Attendance</button>
+                        </form>
+                    </article>
+
+                    <article class="glass-panel panel-lg">
+                        <div class="panel-head">
+                            <div>
+                                <span class="eyebrow">Last 7 Days</span>
+                                <h2>Meal History</h2>
+                            </div>
+                        </div>
+                        <div class="table-shell embedded-table">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Meal</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentMealHistory"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/app.js"></script>
+</body>
+</html>

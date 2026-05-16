@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hostel Management System</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="page page-landing" data-page="landing">
+    <div class="loader-screen" id="loaderScreen" aria-hidden="true">
+        <div class="loader-orb"></div>
+        <p>Launching Smart Hostel Management System</p>
+    </div>
+
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <header class="topbar">
+        <a class="brand" href="./index.html">
+            <img src="../assets/logo-mark.svg" alt="Smart Hostel logo">
+            <div>
+                <span>Smart Hostel</span>
+                <small>Management System</small>
+            </div>
+        </a>
+
+        <nav class="topbar-links">
+            <a href="#features">Features</a>
+            <a href="#experience">Experience</a>
+            <a href="#authPortal">Access Portal</a>
+        </nav>
+
+        <div class="topbar-actions">
+            <button type="button" class="icon-button" data-theme-toggle aria-label="Toggle theme">
+                <span class="icon-sun">☼</span>
+            </button>
+            <a class="button button-ghost" href="./student-portal.html">Student View</a>
+            <a class="button button-primary" href="./dashboard.html">Open Dashboard</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy glass-panel">
+                <span class="eyebrow">Next-generation hostel operations</span>
+                <h1>Run student housing with startup-grade clarity, speed, and elegance.</h1>
+                <p>
+                    Smart Hostel Management System brings room allocation, complaints, fee tracking,
+                    mess attendance, and warden coordination into one premium control center.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="./dashboard.html">Explore Admin Workspace</a>
+                    <a class="button button-secondary" href="./student-portal.html">Enter Student Portal</a>
+                </div>
+
+                <div class="hero-metrics">
+                    <article class="metric-card floating">
+                        <strong data-counter="1280">0</strong>
+                        <span>Residents managed</span>
+                    </article>
+                    <article class="metric-card floating delay-1">
+                        <strong data-counter="96">0</strong>
+                        <span>Rooms optimized</span>
+                    </article>
+                    <article class="metric-card floating delay-2">
+                        <strong data-counter="89">0</strong>
+                        <span>Issues resolved this week</span>
+                    </article>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <article class="hero-card glass-panel elevate">
+                    <div class="status-pill status-success">Live Occupancy Overview</div>
+                    <div class="hero-chart">
+                        <div class="chart-line line-a"></div>
+                        <div class="chart-line line-b"></div>
+                    </div>
+                    <div class="hero-card-foot">
+                        <div>
+                            <small>Room utilization</small>
+                            <strong>88.4%</strong>
+                        </div>
+                        <div>
+                            <small>Fee collection</small>
+                            <strong>91.7%</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="floating-info glass-panel delay-1">
+                    <span>Pending complaints</span>
+                    <strong>14</strong>
+                </article>
+
+                <article class="floating-info glass-panel delay-2">
+                    <span>Mess attendance today</span>
+                    <strong>742 students</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="feature-band" id="features">
+            <article class="feature-card glass-panel elevate">
+                <h3>Unified Operations</h3>
+                <p>Oversee admissions, room occupancy, payments, meal attendance, and issue resolution from one elegant dashboard.</p>
+            </article>
+            <article class="feature-card glass-panel elevate">
+                <h3>Designed for Speed</h3>
+                <p>Animated insights, quick actions, live filters, and polished workflows reduce admin friction and improve daily execution.</p>
+            </article>
+            <article class="feature-card glass-panel elevate">
+                <h3>Built to Scale</h3>
+                <p>Structured C modules, relational MySQL design, and reusable frontend patterns make the platform easy to extend.</p>
+            </article>
+        </section>
+
+        <section class="experience-section" id="experience">
+            <div class="section-heading">
+                <span class="eyebrow">Modules</span>
+                <h2>Everything your hostel team needs, arranged into thoughtful workflows.</h2>
+            </div>
+
+            <div class="module-grid">
+                <article class="module-card glass-panel">
+                    <div class="module-icon">01</div>
+                    <h3>Authentication</h3>
+                    <p>Separate admin and student access patterns with secure credential validation and session-ready flow design.</p>
+                </article>
+                <article class="module-card glass-panel">
+                    <div class="module-icon">02</div>
+                    <h3>Student Registration</h3>
+                    <p>Capture student details, contact data, guardian details, and room preferences with structured validation.</p>
+                </article>
+                <article class="module-card glass-panel">
+                    <div class="module-icon">03</div>
+                    <h3>Room Allocation</h3>
+                    <p>Track occupancy, availability, and allocation logic with live indicators and status controls.</p>
+                </article>
+                <article class="module-card glass-panel">
+                    <div class="module-icon">04</div>
+                    <h3>Complaint Tracking</h3>
+                    <p>Submit issues, assign priorities, update statuses, and provide resolution notes in one transparent system.</p>
+                </article>
+                <article class="module-card glass-panel">
+                    <div class="module-icon">05</div>
+                    <h3>Fee Management</h3>
+                    <p>Monitor due balances, payment receipts, collection status, and monthly summaries with clear financial visibility.</p>
+                </article>
+                <article class="module-card glass-panel">
+                    <div class="module-icon">06</div>
+                    <h3>Mess Attendance</h3>
+                    <p>Record daily meal participation and review trends that help optimize kitchen planning and wastage control.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="auth-section" id="authPortal">
+            <div class="section-heading align-left">
+                <span class="eyebrow">Portal Access</span>
+                <h2>Beautiful authentication experiences for every user role.</h2>
+                <p>Use the forms below to simulate student login, admin access, and resident onboarding.</p>
+            </div>
+
+            <div class="auth-layout">
+                <div class="auth-info glass-panel">
+                    <div class="info-stack">
+                        <div class="info-item">
+                            <span>Admin Control</span>
+                            <strong>Operations, analytics, finances, allocation</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Student Portal</span>
+                            <strong>Complaints, payments, meals, profile</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Security Flow</span>
+                            <strong>Session-ready architecture with server-side validation support</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-panel glass-panel" id="authTabs">
+                    <div class="tab-switcher">
+                        <button type="button" class="tab-button is-active" data-tab-target="adminLogin">Admin Login</button>
+                        <button type="button" class="tab-button" data-tab-target="studentLogin">Student Login</button>
+                        <button type="button" class="tab-button" data-tab-target="studentRegister">Register</button>
+                    </div>
+
+                    <form class="auth-form is-active" id="adminLogin" data-auth-form="admin">
+                        <label>
+                            <span>Email Address</span>
+                            <input type="email" name="email" placeholder="admin@smarthostel.com" required>
+                        </label>
+                        <label>
+                            <span>Password</span>
+                            <input type="password" name="password" placeholder="Enter secure password" required>
+                        </label>
+                        <button type="submit" class="button button-primary button-block">Continue to Admin Dashboard</button>
+                    </form>
+
+                    <form class="auth-form" id="studentLogin" data-auth-form="student">
+                        <label>
+                            <span>Enrollment Number</span>
+                            <input type="text" name="enrollment" placeholder="SHM-2026-041" required>
+                        </label>
+                        <label>
+                            <span>Password</span>
+                            <input type="password" name="password" placeholder="Student password" required>
+                        </label>
+                        <button type="submit" class="button button-primary button-block">Continue to Student Portal</button>
+                    </form>
+
+                    <form class="auth-form" id="studentRegister">
+                        <label>
+                            <span>Full Name</span>
+                            <input type="text" name="fullName" placeholder="Enter student's full name" required>
+                        </label>
+                        <label>
+                            <span>Email</span>
+                            <input type="email" name="registerEmail" placeholder="name@example.com" required>
+                        </label>
+                        <label>
+                            <span>Phone Number</span>
+                            <input type="tel" name="phone" placeholder="+91 98765 43210" required>
+                        </label>
+                        <label>
+                            <span>Preferred Block</span>
+                            <select name="block" required>
+                                <option value="">Select block</option>
+                                <option>North Block</option>
+                                <option>South Block</option>
+                                <option>East Block</option>
+                                <option>West Block</option>
+                            </select>
+                        </label>
+                        <button type="submit" class="button button-secondary button-block">Submit Registration Request</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Smart Hostel Management System combines elegant experience design with a scalable hostel operations foundation.</p>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/app.js"></script>
+</body>
+</html>

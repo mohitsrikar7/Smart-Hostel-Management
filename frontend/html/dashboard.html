@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hostel Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="page page-dashboard" data-page="dashboard">
+    <div class="loader-screen" id="loaderScreen" aria-hidden="true">
+        <div class="loader-orb"></div>
+        <p>Synchronizing dashboard analytics</p>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar glass-panel" id="sidebar">
+            <div class="sidebar-brand">
+                <img src="../assets/logo-mark.svg" alt="Smart Hostel logo">
+                <div>
+                    <strong>Smart Hostel</strong>
+                    <small>Admin Workspace</small>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-link is-active" data-view-target="overview">Overview</button>
+                <button class="nav-link" data-view-target="students">Students</button>
+                <button class="nav-link" data-view-target="rooms">Rooms</button>
+                <button class="nav-link" data-view-target="complaints">Complaints</button>
+                <button class="nav-link" data-view-target="fees">Fees</button>
+                <button class="nav-link" data-view-target="mess">Mess Attendance</button>
+                <button class="nav-link" data-view-target="wardens">Wardens</button>
+                <button class="nav-link" data-view-target="reports">Reports</button>
+            </nav>
+
+            <div class="sidebar-card glass-panel">
+                <span>Today's Occupancy</span>
+                <strong>88.4%</strong>
+                <small>12 beds available across all blocks</small>
+            </div>
+        </aside>
+
+        <div class="main-panel">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button type="button" class="icon-button mobile-sidebar-toggle" id="sidebarToggle" aria-label="Open navigation">☰</button>
+                    <div>
+                        <span class="eyebrow">Operations Center</span>
+                        <h1>Hostel Management Dashboard</h1>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <label class="search-field">
+                        <span>⌕</span>
+                        <input type="search" id="globalSearch" placeholder="Search students, rooms, complaints">
+                    </label>
+                    <button type="button" class="icon-button" id="notificationButton" aria-label="Notifications">🔔</button>
+                    <button type="button" class="icon-button" data-theme-toggle aria-label="Toggle theme">☼</button>
+                    <button type="button" class="button button-primary" data-open-modal="studentModal">Add Student</button>
+                </div>
+            </header>
+
+            <div class="notification-panel glass-panel" id="notificationPanel">
+                <div class="notification-item">
+                    <strong>Fee alert</strong>
+                    <p>28 students have pending dues for May.</p>
+                </div>
+                <div class="notification-item">
+                    <strong>Maintenance update</strong>
+                    <p>Water purifier complaint in North Block moved to in progress.</p>
+                </div>
+                <div class="notification-item">
+                    <strong>Mess attendance</strong>
+                    <p>Dinner attendance crossed 91% yesterday.</p>
+                </div>
+            </div>
+
+            <main class="content">
+                <section class="view is-visible" id="overview">
+                    <div class="stats-grid">
+                        <article class="stats-card glass-panel elevate">
+                            <span>Total Students</span>
+                            <strong data-counter="1280">0</strong>
+                            <small>+32 this month</small>
+                        </article>
+                        <article class="stats-card glass-panel elevate">
+                            <span>Available Rooms</span>
+                            <strong data-counter="12">0</strong>
+                            <small>Across 4 blocks</small>
+                        </article>
+                        <article class="stats-card glass-panel elevate">
+                            <span>Occupied Rooms</span>
+                            <strong data-counter="84">0</strong>
+                            <small>Stable occupancy rate</small>
+                        </article>
+                        <article class="stats-card glass-panel elevate">
+                            <span>Pending Complaints</span>
+                            <strong data-counter="14">0</strong>
+                            <small>Need action today</small>
+                        </article>
+                        <article class="stats-card glass-panel elevate">
+                            <span>Fee Due Status</span>
+                            <strong data-counter="28">0</strong>
+                            <small>Students with due balances</small>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <article class="glass-panel panel-lg">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Live Capacity</span>
+                                    <h2>Room Availability Indicators</h2>
+                                </div>
+                                <button type="button" class="button button-ghost" data-open-modal="roomModal">Allocate Room</button>
+                            </div>
+                            <div class="availability-grid" id="roomAvailability"></div>
+                        </article>
+
+                        <article class="glass-panel panel-md">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Collection</span>
+                                    <h2>Fee Collection Pulse</h2>
+                                </div>
+                            </div>
+                            <div class="progress-ring" style="--progress: 91.7;">
+                                <div class="progress-ring-inner">
+                                    <strong>91.7%</strong>
+                                    <span>Collected</span>
+                                </div>
+                            </div>
+                            <ul class="compact-list">
+                                <li>Collected this month: Rs. 21.8L</li>
+                                <li>Outstanding balance: Rs. 1.9L</li>
+                                <li>Auto receipt export enabled</li>
+                            </ul>
+                        </article>
+
+                        <article class="glass-panel panel-lg">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Analytics</span>
+                                    <h2>Weekly Hostel Pulse</h2>
+                                </div>
+                            </div>
+                            <div class="bar-chart" id="overviewBars"></div>
+                        </article>
+
+                        <article class="glass-panel panel-md">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Recent Actions</span>
+                                    <h2>Activity Timeline</h2>
+                                </div>
+                            </div>
+                            <div class="timeline" id="activityTimeline"></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="view" id="students">
+                    <div class="section-toolbar">
+                        <div>
+                            <span class="eyebrow">Residents</span>
+                            <h2>Student Registry</h2>
+                        </div>
+                        <div class="toolbar-actions">
+                            <input type="search" id="studentSearch" placeholder="Search by name or enrollment">
+                            <select id="studentStatusFilter">
+                                <option value="all">All statuses</option>
+                                <option value="active">Active</option>
+                                <option value="pending">Pending</option>
+                                <option value="graduated">Graduated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-shell glass-panel">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Enrollment</th>
+                                    <th>Room</th>
+                                    <th>Block</th>
+                                    <th>Fee Status</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="view" id="rooms">
+                    <div class="section-toolbar">
+                        <div>
+                            <span class="eyebrow">Allocation</span>
+                            <h2>Room Management</h2>
+                        </div>
+                        <div class="toolbar-actions">
+                            <select id="roomBlockFilter">
+                                <option value="all">All blocks</option>
+                                <option value="North Block">North Block</option>
+                                <option value="South Block">South Block</option>
+                                <option value="East Block">East Block</option>
+                                <option value="West Block">West Block</option>
+                            </select>
+                            <button type="button" class="button button-secondary" data-open-modal="roomModal">Quick Allocate</button>
+                        </div>
+                    </div>
+                    <div class="room-grid" id="roomGrid"></div>
+                </section>
+
+                <section class="view" id="complaints">
+                    <div class="section-toolbar">
+                        <div>
+                            <span class="eyebrow">Issue Desk</span>
+                            <h2>Complaint Resolution</h2>
+                        </div>
+                        <div class="toolbar-actions">
+                            <select id="complaintStatusFilter">
+                                <option value="all">All complaints</option>
+                                <option value="Open">Open</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                            <button type="button" class="button button-ghost" data-open-modal="complaintModal">Resolve Selected</button>
+                        </div>
+                    </div>
+                    <div class="complaint-list" id="complaintsList"></div>
+                </section>
+
+                <section class="view" id="fees">
+                    <div class="section-toolbar">
+                        <div>
+                            <span class="eyebrow">Finance</span>
+                            <h2>Fee Management</h2>
+                        </div>
+                        <div class="toolbar-actions">
+                            <button type="button" class="button button-primary" data-open-modal="paymentModal">Record Payment</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <article class="glass-panel panel-lg">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Collections</span>
+                                    <h2>Payment History & Due Alerts</h2>
+                                </div>
+                            </div>
+                            <div class="table-shell embedded-table">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Month</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                            <th>Receipt</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="feesTable"></tbody>
+                                </table>
+                            </div>
+                        </article>
+
+                        <article class="glass-panel panel-md">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Receipt Concept</span>
+                                    <h2>Auto Receipt Snapshot</h2>
+                                </div>
+                            </div>
+                            <div class="receipt-card">
+                                <span>Receipt ID</span>
+                                <strong>RCPT-2026-0515</strong>
+                                <p>Generated on successful payment posting and exportable from the backend as a text file or PDF wrapper.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="view" id="mess">
+                    <div class="section-toolbar">
+                        <div>
+                            <span class="eyebrow">Meals</span>
+                            <h2>Mess Attendance System</h2>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <article class="glass-panel panel-lg">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Today</span>
+                                    <h2>Meal-wise Attendance</h2>
+                                </div>
+                            </div>
+                            <div class="mess-cards" id="messCards"></div>
+                        </article>
+
+                        <article class="glass-panel panel-lg">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Trend</span>
+                                    <h2>Weekly Attendance Report</h2>
+                                </div>
+                            </div>
+                            <div class="bar-chart" id="messBars"></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="view" id="wardens">
+                    <div class="section-toolbar">
+                        <div>
+                            <span class="eyebrow">Staffing</span>
+                            <h2>Warden Management</h2>
+                        </div>
+                    </div>
+                    <div class="warden-grid" id="wardensGrid"></div>
+                </section>
+
+                <section class="view" id="reports">
+                    <div class="section-toolbar">
+                        <div>
+                            <span class="eyebrow">Analytics</span>
+                            <h2>Reports & Summary</h2>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <article class="glass-panel panel-lg">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Utilization</span>
+                                    <h2>Block-wise Performance</h2>
+                                </div>
+                            </div>
+                            <div class="bar-chart" id="reportBars"></div>
+                        </article>
+
+                        <article class="glass-panel panel-md">
+                            <div class="panel-head">
+                                <div>
+                                    <span class="eyebrow">Highlights</span>
+                                    <h2>Operational Summary</h2>
+                                </div>
+                            </div>
+                            <ul class="summary-list">
+                                <li>Average occupancy maintained above 87% for three consecutive months.</li>
+                                <li>Complaint closure time improved by 18% after centralized tracking.</li>
+                                <li>Fee collection efficiency crossed 90% with due reminders and receipt logging.</li>
+                                <li>Mess attendance insights support better meal forecasting and staffing decisions.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <section class="modal glass-panel" id="studentModal" aria-hidden="true">
+        <div class="modal-head">
+            <h3>Add New Student</h3>
+            <button type="button" class="icon-button" data-close-modal>&times;</button>
+        </div>
+        <form id="studentForm" class="form-grid">
+            <label>
+                <span>Full Name</span>
+                <input type="text" name="name" required>
+            </label>
+            <label>
+                <span>Enrollment No</span>
+                <input type="text" name="enrollment" required>
+            </label>
+            <label>
+                <span>Block</span>
+                <select name="block" required>
+                    <option value="North Block">North Block</option>
+                    <option value="South Block">South Block</option>
+                    <option value="East Block">East Block</option>
+                    <option value="West Block">West Block</option>
+                </select>
+            </label>
+            <label>
+                <span>Fee Status</span>
+                <select name="feeStatus" required>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Partial">Partial</option>
+                </select>
+            </label>
+            <button type="submit" class="button button-primary button-block">Save Student</button>
+        </form>
+    </section>
+
+    <section class="modal glass-panel" id="roomModal" aria-hidden="true">
+        <div class="modal-head">
+            <h3>Allocate Room</h3>
+            <button type="button" class="icon-button" data-close-modal>&times;</button>
+        </div>
+        <form id="roomForm" class="form-grid">
+            <label>
+                <span>Student</span>
+                <input type="text" name="student" placeholder="Student name" required>
+            </label>
+            <label>
+                <span>Room Number</span>
+                <input type="text" name="roomNumber" placeholder="A-204" required>
+            </label>
+            <label>
+                <span>Block</span>
+                <select name="block" required>
+                    <option value="North Block">North Block</option>
+                    <option value="South Block">South Block</option>
+                    <option value="East Block">East Block</option>
+                    <option value="West Block">West Block</option>
+                </select>
+            </label>
+            <button type="submit" class="button button-primary button-block">Confirm Allocation</button>
+        </form>
+    </section>
+
+    <section class="modal glass-panel" id="complaintModal" aria-hidden="true">
+        <div class="modal-head">
+            <h3>Update Complaint</h3>
+            <button type="button" class="icon-button" data-close-modal>&times;</button>
+        </div>
+        <form id="complaintForm" class="form-grid">
+            <label>
+                <span>Complaint ID</span>
+                <input type="text" name="complaintId" placeholder="CMP-1004" required>
+            </label>
+            <label>
+                <span>Status</span>
+                <select name="status" required>
+                    <option value="Resolved">Resolved</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Open">Open</option>
+                </select>
+            </label>
+            <button type="submit" class="button button-primary button-block">Apply Update</button>
+        </form>
+    </section>
+
+    <section class="modal glass-panel" id="paymentModal" aria-hidden="true">
+        <div class="modal-head">
+            <h3>Record Payment</h3>
+            <button type="button" class="icon-button" data-close-modal>&times;</button>
+        </div>
+        <form id="paymentForm" class="form-grid">
+            <label>
+                <span>Student</span>
+                <input type="text" name="student" required>
+            </label>
+            <label>
+                <span>Month</span>
+                <input type="text" name="month" placeholder="May 2026" required>
+            </label>
+            <label>
+                <span>Amount (Rs.)</span>
+                <input type="number" name="amount" min="0" required>
+            </label>
+            <button type="submit" class="button button-primary button-block">Post Payment</button>
+        </form>
+    </section>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="../js/app.js"></script>
+</body>
+</html>

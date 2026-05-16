@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "e4TUkvFckVpW8Uq2C2b1qFV9WM95hgpD7M3q/qOwvA0=",
+  "Source": "SmartHostel.Api",
+  "BasePath": "_content/SmartHostel.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
